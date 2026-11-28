@@ -42,14 +42,18 @@ function Tools({ header, footer, topics }: Props & { topics: TopicLink[] }) {
 export async function SiteHeader({ header, footer }: Props) {
   const t = await getTranslations()
   const locale = await getLocale()
-  const today = new Intl.DateTimeFormat(locale === 'de' ? 'de-CH' : 'en-GB', {
-    timeZone: 'Europe/Zurich',
-    // Short weekday, so the market bar next to it fits in one line on large screens.
-    weekday: 'short',
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-  }).format(new Date())
+  const formatToday = (month: 'long' | 'short') =>
+    new Intl.DateTimeFormat(locale === 'de' ? 'de-CH' : 'en-GB', {
+      timeZone: 'Europe/Zurich',
+      // Short weekday, so the market bar next to it fits in one line on large screens.
+      weekday: 'short',
+      day: 'numeric',
+      month,
+      year: 'numeric',
+    }).format(new Date())
+  const today = formatToday('long')
+  // Phones: shorter month, so the date fits next to the tools.
+  const todayShort = formatToday('short')
   const nav = header.navItems ?? []
   const topics = mainTopics(await getTopics(locale as AppLocale))
 
@@ -64,6 +68,7 @@ export async function SiteHeader({ header, footer }: Props) {
       <header id="masthead" className="relative bg-bg">
         <div className="container-page">
           <div className="flex h-12 items-center justify-between gap-4">
+            <span className="meta shrink-0 capitalize sm:hidden">{todayShort}</span>
             <span className="meta hidden shrink-0 capitalize sm:inline">{today}</span>
             <MarketBar />
             <div className="ml-auto shrink-0">

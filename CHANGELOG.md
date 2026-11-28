@@ -4,6 +4,10 @@ Alle wichtigen Änderungen an diesem Projekt. Format nach [Keep a Changelog](htt
 
 ## [Unveröffentlicht]
 
+### Geändert (2026-11-29, Header auf dem Handy)
+
+- Header: Auf dem Handy steht links oben jetzt das Datum (mit kurzem Monatsnamen), damit die Zeile neben Suche, Sprache, Darstellung und Menü nicht leer wirkt.
+
 ### Geändert (2026-11-28, vergangene Events)
 
 - Speaker Events: Auf den Eventkarten (Startseite, Eventseite) ist das Firmenlogo bei vergangenen Events ausgegraut (schwarz-weiss und blasser), damit sie sich klar von kommenden abheben.
