@@ -35,7 +35,7 @@ Jede routbare Collection hat ein `slug`-Feld: eindeutig, **nicht** lokalisiert, 
 **`events`** (Speaker Events)
 - Reiter Event: `speaker` → people (Pflicht) · `title` L (optional, sonst Name des Speakers) · `startsAt` · `language` (en/de: Sprache des Talks, im Feed als `English`/`German`) · `location` · `description` L
 - Reiter Bewerbung: `applicationForm` → forms · `applicationFor` (`dinner` = Talk offen, Bewerbung nur fürs Dinner, Standard; `event` = Bewerbung für den Talk) · `applicationOpensAt` · `applicationDeadline` ([formulare.md](formulare.md))
-- Reiter Nach dem Event: `recapTitle` L · `recapIntro` L (Rich Text) · `recapChapters` (Kapitel mit `image` → media, `heading` L, `text` L; auf der Eventseite als Slideshow) · `gallery` → media (mehrfach, „Weitere Fotos“) · `recap` → posts
+- Reiter Nach dem Event: `recapTitle` L · `recapIntro` L (Rich Text) · `recapChapters` (Kapitel mit `image` → media, `heading` L, `text` L; auf der Eventseite als Rückblick, der beim Scrollen erscheint) · `gallery` → media (mehrfach, „Weitere Fotos“) · `recap` → posts
 - `slug` übernimmt alte IDs wie `weimer`. Kommend/vergangen wird aus `startsAt` berechnet.
 
 **`team-members`** (Redaktion, About-Seite)

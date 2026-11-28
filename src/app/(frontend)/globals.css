@@ -302,6 +302,101 @@
   }
 }
 
+/* Event recap (EventRecap): chapters with a progress line on the left. Photos are uncovered
+   from below and settle, then the text fades in, like the old site's recap story. */
+@layer components {
+  .recap-chapters {
+    position: relative;
+    padding-left: 1.75rem;
+    --recap-progress: 0;
+  }
+  .recap-chapters::before,
+  .recap-chapters::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 1px;
+    background: var(--color-line);
+  }
+  .recap-chapters::after {
+    width: 2px;
+    left: -0.5px;
+    background: var(--color-accent);
+    transform: scaleY(var(--recap-progress));
+    transform-origin: top center;
+  }
+  .recap-chapter {
+    position: relative;
+  }
+  .recap-chapter + .recap-chapter {
+    margin-top: 4.5rem;
+  }
+  /* Dot on the line at the start of each chapter. */
+  .recap-chapter::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: calc(-1.75rem - 4px);
+    width: 9px;
+    height: 9px;
+    border: 1px solid var(--color-line);
+    background: var(--color-bg, #fff);
+    transition:
+      background 400ms,
+      border-color 400ms;
+  }
+  .recap-chapter[data-recap-chapter='visible']::before {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+  .recap-numeral {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: clamp(3rem, 6vw, 4.5rem);
+    line-height: 0.9;
+    color: transparent;
+    -webkit-text-stroke: 1px color-mix(in srgb, var(--color-accent) 55%, transparent);
+  }
+  .recap-photo img {
+    transition: transform 900ms var(--ease-out-soft);
+  }
+  .recap-photo:hover img {
+    transform: scale(1.03);
+  }
+
+  .js .recap-chapter[data-recap-chapter] .recap-photo {
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path 1100ms var(--ease-out-soft);
+  }
+  .js .recap-chapter[data-recap-chapter] .recap-photo img {
+    transform: scale(1.12);
+    transition: transform 1600ms var(--ease-out-soft);
+  }
+  .js .recap-chapter[data-recap-chapter] .recap-copy {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 800ms var(--ease-out-soft) 250ms,
+      transform 800ms var(--ease-out-soft) 250ms;
+  }
+  .js .recap-chapter[data-recap-chapter='visible'] .recap-photo {
+    clip-path: inset(0 0 0 0);
+  }
+  .js .recap-chapter[data-recap-chapter='visible'] .recap-photo img {
+    transform: none;
+  }
+  .js .recap-chapter[data-recap-chapter='visible'] .recap-photo:hover img {
+    transform: scale(1.03);
+    transition-duration: 900ms;
+  }
+  .js .recap-chapter[data-recap-chapter='visible'] .recap-copy {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @keyframes sgbr-fade {
   from {
     opacity: 0;
@@ -339,6 +434,14 @@
     transition-duration: 1ms !important;
   }
   .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+  .js .recap-chapter[data-recap-chapter] .recap-photo {
+    clip-path: none;
+  }
+  .js .recap-chapter[data-recap-chapter] .recap-photo img,
+  .js .recap-chapter[data-recap-chapter] .recap-copy {
     opacity: 1;
     transform: none;
   }

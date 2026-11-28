@@ -119,8 +119,7 @@
     "pastEvent": "Past event",
     "recapEyebrow": "Looking back",
     "recapChapter": "Moment",
-    "recapPrevious": "Previous photo",
-    "recapNext": "Next photo"
+    "recapViewPhoto": "Open photo"
   },
   "people": {
     "interviews": "Interviews",

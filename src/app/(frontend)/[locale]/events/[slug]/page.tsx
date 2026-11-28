@@ -127,28 +127,6 @@ export default async function EventPage({ params }: Props) {
         </dl>
       </header>
 
-      {chapters.length > 0 && (
-        <EventRecap
-          title={event.recapTitle}
-          eyebrow={`${t('recapEyebrow')} · ${longDate}`}
-          intro={
-            event.recapIntro ? (
-              <RichText
-                data={event.recapIntro}
-                locale={locale}
-                className="prose prose-lg max-w-none text-text dark:prose-invert"
-              />
-            ) : null
-          }
-          chapters={chapters}
-          labels={{
-            previous: t('recapPrevious'),
-            next: t('recapNext'),
-            chapter: t('recapChapter'),
-          }}
-        />
-      )}
-
       <section className="container-page mt-12 grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16">
         <div className="min-w-0">
           {event.description && (
@@ -165,6 +143,26 @@ export default async function EventPage({ params }: Props) {
             <ArrowLink href={`/article/${recap.slug}`} className="mt-6 text-base">
               {t('recap')}
             </ArrowLink>
+          )}
+
+          {chapters.length > 0 && (
+            <div className="mt-12 first:mt-0">
+              <EventRecap
+                title={event.recapTitle}
+                eyebrow={`${t('recapEyebrow')} · ${longDate}`}
+                intro={
+                  event.recapIntro ? (
+                    <RichText
+                      data={event.recapIntro}
+                      locale={locale}
+                      className="prose prose-lg max-w-none text-text dark:prose-invert"
+                    />
+                  ) : null
+                }
+                chapters={chapters}
+                labels={{ chapter: t('recapChapter'), viewPhoto: t('recapViewPhoto') }}
+              />
+            </div>
           )}
 
           {application.state !== 'none' && (

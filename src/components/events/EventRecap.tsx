@@ -1,10 +1,9 @@
 'use client'
 
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
 
 import type { Media } from '@/payload-types'
 
-import { CaretLeft, CaretRight } from '../ui/icons'
 import { MediaImage } from '../ui/MediaImage'
 
 export type RecapChapter = {
@@ -19,119 +18,109 @@ type Props = {
   eyebrow: string
   intro?: ReactNode
   chapters: RecapChapter[]
-  labels: { previous: string; next: string; chapter: string }
+  labels: { chapter: string; viewPhoto: string }
 }
 
 const pad = (value: number) => String(value).padStart(2, '0')
 
-/** Recap of a past event as a slideshow: one photo with heading and text per chapter. */
+/**
+ * Recap of a past event, told chapter by chapter like on the old site: while scrolling,
+ * each photo is uncovered from below and settles, then its text fades in; a line on the
+ * left fills with the reading progress. Styles in globals.css (`.recap-*`); without
+ * JavaScript or with reduced motion everything is simply visible.
+ */
 export function EventRecap({ title, eyebrow, intro, chapters, labels }: Props) {
-  const [index, setIndex] = useState(0)
-  const touchStart = useRef<number | null>(null)
-  const count = chapters.length
-  const go = useCallback((next: number) => setIndex(((next % count) + count) % count), [count])
-  const regionRef = useRef<HTMLElement>(null)
+  const listRef = useRef<HTMLOListElement>(null)
 
   useEffect(() => {
-    const region = regionRef.current
-    if (!region) return
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'ArrowRight') go(index + 1)
-      if (event.key === 'ArrowLeft') go(index - 1)
+    const list = listRef.current
+    if (!list) return
+    const items = Array.from(list.querySelectorAll<HTMLElement>('[data-recap-chapter]'))
+    if (!('IntersectionObserver' in window)) {
+      for (const item of items) item.dataset.recapChapter = 'visible'
+      return
     }
-    region.addEventListener('keydown', onKey)
-    return () => region.removeEventListener('keydown', onKey)
-  }, [go, index])
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue
+          ;(entry.target as HTMLElement).dataset.recapChapter = 'visible'
+          observer.unobserve(entry.target)
+        }
+      },
+      { rootMargin: '0px 0px -15% 0px' },
+    )
+    for (const item of items) observer.observe(item)
 
-  const chapter = chapters[index]
-  const arrow =
-    'inline-flex size-11 items-center justify-center border border-line bg-bg text-text transition-colors hover:border-text disabled:opacity-40'
+    // Progress line: how far the middle of the screen has moved through the chapters.
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const rect = list.getBoundingClientRect()
+      const progress = (window.innerHeight * 0.55 - rect.top) / Math.max(rect.height, 1)
+      list.style.setProperty('--recap-progress', String(Math.min(1, Math.max(0, progress))))
+    }
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      if (frame) cancelAnimationFrame(frame)
+    }
+  }, [])
 
   return (
-    <section
-      ref={regionRef}
-      aria-roledescription="carousel"
-      aria-label={title ?? eyebrow}
-      className="container-page mt-12"
-    >
+    <section aria-label={title ?? eyebrow} className="min-w-0">
       <p className="kicker mb-3">{eyebrow}</p>
       {title && <h2 className="headline-lg max-w-3xl">{title}</h2>}
-      {intro && <div className="mt-4 max-w-3xl">{intro}</div>}
+      {intro && <div className="mt-4">{intro}</div>}
 
-      <div className="mt-8 grid items-start gap-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:gap-12">
-        <div
-          className="relative aspect-[3/2] overflow-hidden bg-band"
-          onTouchStart={(event) => (touchStart.current = event.touches[0]?.clientX ?? null)}
-          onTouchEnd={(event) => {
-            const start = touchStart.current
-            const end = event.changedTouches[0]?.clientX
-            if (start == null || end == null || Math.abs(end - start) < 40) return
-            go(end < start ? index + 1 : index - 1)
-          }}
-        >
-          {chapters.map((item, itemIndex) => (
-            <div
-              key={item.id}
-              aria-hidden={itemIndex !== index}
-              className={`absolute inset-0 transition-opacity duration-500 motion-reduce:transition-none ${itemIndex === index ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
+      <ol ref={listRef} className="recap-chapters mt-10">
+        {chapters.map((chapter, index) => (
+          <li key={chapter.id} data-recap-chapter="hidden" className="recap-chapter">
+            <a
+              href={chapter.image.url ?? undefined}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${labels.viewPhoto} ${index + 1} / ${chapters.length}`}
+              className="recap-photo relative block aspect-[3/2] overflow-hidden bg-band"
             >
               <MediaImage
-                media={item.image}
+                media={chapter.image}
                 size="hero"
                 fill
-                priority={itemIndex === 0}
-                sizes="(min-width: 1024px) 62vw, 100vw"
+                priority={index === 0}
+                sizes="(min-width: 1024px) 720px, 100vw"
                 className="object-cover"
               />
+            </a>
+            <div className="recap-copy mt-6">
+              <span aria-hidden className="recap-numeral">
+                {pad(index + 1)}
+              </span>
+              <p className="meta mt-1 uppercase tracking-[0.12em]">
+                {labels.chapter} {pad(index + 1)} / {pad(chapters.length)}
+              </p>
+              {chapter.heading && <h3 className="headline-md mt-2">{chapter.heading}</h3>}
+              {chapter.text && (
+                <div className="prose mt-4 max-w-none text-text dark:prose-invert prose-p:leading-[1.75]">
+                  {chapter.text
+                    .split(/\n\s*\n/)
+                    .filter((paragraph) => paragraph.trim())
+                    .map((paragraph, paragraphIndex) => (
+                      <p key={paragraphIndex}>{paragraph.trim()}</p>
+                    ))}
+                </div>
+              )}
             </div>
-          ))}
-        </div>
-
-        <div aria-live="polite" className="min-w-0">
-          <p className="meta tabular-nums">
-            {labels.chapter} {pad(index + 1)} / {pad(count)}
-          </p>
-          {chapter.heading && <h3 className="headline-md mt-2">{chapter.heading}</h3>}
-          {chapter.text && (
-            <div className="prose mt-4 max-w-none text-text dark:prose-invert prose-p:leading-[1.7]">
-              {chapter.text
-                .split(/\n\s*\n/)
-                .filter((paragraph) => paragraph.trim())
-                .map((paragraph, paragraphIndex) => (
-                  <p key={paragraphIndex}>{paragraph.trim()}</p>
-                ))}
-            </div>
-          )}
-          {count > 1 && (
-            <div className="mt-6 flex items-center gap-3">
-              <button type="button" className={arrow} onClick={() => go(index - 1)}>
-                <CaretLeft aria-hidden className="size-5" />
-                <span className="sr-only">{labels.previous}</span>
-              </button>
-              <button type="button" className={arrow} onClick={() => go(index + 1)}>
-                <CaretRight aria-hidden className="size-5" />
-                <span className="sr-only">{labels.next}</span>
-              </button>
-              <div className="ml-2 flex flex-wrap gap-1.5">
-                {chapters.map((item, itemIndex) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => go(itemIndex)}
-                    aria-current={itemIndex === index}
-                    className={`h-1 w-6 transition-colors ${itemIndex === index ? 'bg-text' : 'bg-line hover:bg-muted'}`}
-                  >
-                    <span className="sr-only">
-                      {labels.chapter} {itemIndex + 1}
-                      {item.heading ? `: ${item.heading}` : ''}
-                    </span>
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
-        </div>
-      </div>
+          </li>
+        ))}
+      </ol>
     </section>
   )
 }

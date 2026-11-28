@@ -60,7 +60,7 @@ Abonnenten melden sich selbst an und bestätigen per Mail. Die Liste liegt in **
 
 ## Speaker Events: Rückblick
 
-Nach einem Event im Reiter **Nach dem Event**: Titel, Einleitung und **Kapitel** (je Foto, Überschrift, Text). Die Kapitel erscheinen auf der Eventseite als Slideshow mit Pfeilen. „Weitere Fotos“ erscheinen darunter als Raster.
+Nach einem Event im Reiter **Nach dem Event**: Titel, Einleitung und **Kapitel** (je Foto, Überschrift, Text). Die Kapitel stehen auf der Eventseite untereinander neben der Speaker-Karte; beim Scrollen wird jedes Foto aufgedeckt und der Text blendet ein, wie auf der alten Seite. „Weitere Fotos“ erscheinen darunter als Raster.
 
 ## Personen: Kurzbiografien
 
