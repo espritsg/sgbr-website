@@ -302,8 +302,8 @@
   }
 }
 
-/* Event recap (EventRecap): chapters with a progress line on the left. Photos are uncovered
-   from below and settle, then the text fades in, like the old site's recap story. */
+/* Event recap (EventRecap): chapters with a progress line on the left. Photos stay put
+   (zoom only on hover); the text fades in while scrolling, like the old site's recap story. */
 @layer components {
   .recap-chapters {
     position: relative;
@@ -351,14 +351,6 @@
     background: var(--color-accent);
     border-color: var(--color-accent);
   }
-  .recap-numeral {
-    display: block;
-    font-family: var(--font-serif);
-    font-size: clamp(3rem, 6vw, 4.5rem);
-    line-height: 0.9;
-    color: transparent;
-    -webkit-text-stroke: 1px color-mix(in srgb, var(--color-accent) 55%, transparent);
-  }
   .recap-photo img {
     transition: transform 900ms var(--ease-out-soft);
   }
@@ -366,30 +358,12 @@
     transform: scale(1.03);
   }
 
-  .js .recap-chapter[data-recap-chapter] .recap-photo {
-    clip-path: inset(100% 0 0 0);
-    transition: clip-path 1100ms var(--ease-out-soft);
-  }
-  .js .recap-chapter[data-recap-chapter] .recap-photo img {
-    transform: scale(1.12);
-    transition: transform 1600ms var(--ease-out-soft);
-  }
   .js .recap-chapter[data-recap-chapter] .recap-copy {
     opacity: 0;
     transform: translateY(24px);
     transition:
       opacity 800ms var(--ease-out-soft) 250ms,
       transform 800ms var(--ease-out-soft) 250ms;
-  }
-  .js .recap-chapter[data-recap-chapter='visible'] .recap-photo {
-    clip-path: inset(0 0 0 0);
-  }
-  .js .recap-chapter[data-recap-chapter='visible'] .recap-photo img {
-    transform: none;
-  }
-  .js .recap-chapter[data-recap-chapter='visible'] .recap-photo:hover img {
-    transform: scale(1.03);
-    transition-duration: 900ms;
   }
   .js .recap-chapter[data-recap-chapter='visible'] .recap-copy {
     opacity: 1;
@@ -437,10 +411,6 @@
     opacity: 1;
     transform: none;
   }
-  .js .recap-chapter[data-recap-chapter] .recap-photo {
-    clip-path: none;
-  }
-  .js .recap-chapter[data-recap-chapter] .recap-photo img,
   .js .recap-chapter[data-recap-chapter] .recap-copy {
     opacity: 1;
     transform: none;

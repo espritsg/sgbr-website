@@ -6,7 +6,7 @@ Alle wichtigen Änderungen an diesem Projekt. Format nach [Keep a Changelog](htt
 
 ### Geändert (2026-11-28, Event-Rückblick)
 
-- Speaker Events: Der Rückblick steht jetzt in der Inhaltsspalte neben der Speaker-Karte statt über die ganze Breite. Statt Slideshow mit Pfeilen erscheinen die Kapitel untereinander beim Scrollen wie auf der alten Seite: Foto wird von unten aufgedeckt und zoomt leicht heraus, dann blendet der Text ein; links füllt sich eine Fortschrittslinie. Ohne JavaScript oder bei „Bewegung reduzieren“ ist alles sofort sichtbar. Fotos öffnen sich per Klick in voller Grösse.
+- Speaker Events: Der Rückblick steht jetzt in der Inhaltsspalte neben der Speaker-Karte statt über die ganze Breite. Statt Slideshow mit Pfeilen erscheinen die Kapitel untereinander beim Scrollen wie auf der alten Seite: der Text blendet ein (das Foto steht fest und zoomt nur beim Darüberfahren); links füllt sich eine Fortschrittslinie. Ohne JavaScript oder bei „Bewegung reduzieren“ ist alles sofort sichtbar. Fotos öffnen sich per Klick in voller Grösse.
 
 ### Geändert (2026-11-28, Newsletter auf dem Handy)
 

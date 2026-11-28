@@ -25,8 +25,8 @@ const pad = (value: number) => String(value).padStart(2, '0')
 
 /**
  * Recap of a past event, told chapter by chapter like on the old site: while scrolling,
- * each photo is uncovered from below and settles, then its text fades in; a line on the
- * left fills with the reading progress. Styles in globals.css (`.recap-*`); without
+ * the text of each chapter fades in below its photo; a line on the left fills with the
+ * reading progress. Styles in globals.css (`.recap-*`); without
  * JavaScript or with reduced motion everything is simply visible.
  */
 export function EventRecap({ title, eyebrow, intro, chapters, labels }: Props) {
@@ -100,10 +100,7 @@ export function EventRecap({ title, eyebrow, intro, chapters, labels }: Props) {
               />
             </a>
             <div className="recap-copy mt-6">
-              <span aria-hidden className="recap-numeral">
-                {pad(index + 1)}
-              </span>
-              <p className="meta mt-1 uppercase tracking-[0.12em]">
+              <p className="meta uppercase tracking-[0.12em]">
                 {labels.chapter} {pad(index + 1)} / {pad(chapters.length)}
               </p>
               {chapter.heading && <h3 className="headline-md mt-2">{chapter.heading}</h3>}
