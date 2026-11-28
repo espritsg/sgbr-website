@@ -4,6 +4,10 @@ Alle wichtigen Änderungen an diesem Projekt. Format nach [Keep a Changelog](htt
 
 ## [Unveröffentlicht]
 
+### Geändert (2026-11-28, vergangene Events)
+
+- Speaker Events: Auf den Eventkarten (Startseite, Eventseite) ist das Firmenlogo bei vergangenen Events schwarz-weiss, damit sie sich klar von kommenden abheben.
+
 ### Geändert (2026-11-28, Event-Rückblick)
 
 - Speaker Events: Der Rückblick steht jetzt in der Inhaltsspalte neben der Speaker-Karte statt über die ganze Breite. Statt Slideshow mit Pfeilen erscheinen die Kapitel untereinander beim Scrollen wie auf der alten Seite: der Text blendet ein (das Foto steht fest und zoomt nur beim Darüberfahren); links füllt sich eine Fortschrittslinie. Ohne JavaScript oder bei „Bewegung reduzieren“ ist alles sofort sichtbar. Fotos öffnen sich per Klick in voller Grösse.

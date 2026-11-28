@@ -32,9 +32,12 @@ export function dateParts(date: string, locale: string) {
 export function LogoPlate({
   logo,
   className = 'h-14 w-32',
+  past = false,
 }: {
   logo: Media | number | null | undefined
   className?: string
+  /** Past event: logo in black and white. */
+  past?: boolean
 }) {
   if (!logo || typeof logo !== 'object') return null
   return (
@@ -42,7 +45,13 @@ export function LogoPlate({
       className={`flex shrink-0 items-center justify-center border border-line bg-bg px-3 py-2 dark:border-transparent dark:bg-[#eef1f3] ${className}`}
     >
       <div className="relative size-full">
-        <MediaImage media={logo} size="card" fill sizes="224px" className="object-contain" />
+        <MediaImage
+          media={logo}
+          size="card"
+          fill
+          sizes="224px"
+          className={`object-contain ${past ? 'grayscale' : ''}`}
+        />
       </div>
     </div>
   )
@@ -142,7 +151,7 @@ export async function EventCard({ event }: { event: Event }) {
           <span className="font-serif text-[2rem] font-semibold leading-none">{date.day}</span>
           <span className="kicker mt-0.5 text-[0.625rem]">{date.month}</span>
         </time>
-        <LogoPlate logo={speaker?.organizationLogo} className="h-14 w-32" />
+        <LogoPlate logo={speaker?.organizationLogo} className="h-14 w-32" past={isPast} />
       </div>
       {/* Past events only appear here to fill the homepage row; label them clearly. */}
       {isPast && (
