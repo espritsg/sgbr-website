@@ -50,7 +50,7 @@ export function LogoPlate({
           size="card"
           fill
           sizes="224px"
-          className={`object-contain ${past ? 'grayscale' : ''}`}
+          className={`object-contain ${past ? 'opacity-45 grayscale' : ''}`}
         />
       </div>
     </div>

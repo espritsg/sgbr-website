@@ -6,7 +6,7 @@ Alle wichtigen Änderungen an diesem Projekt. Format nach [Keep a Changelog](htt
 
 ### Geändert (2026-11-28, vergangene Events)
 
-- Speaker Events: Auf den Eventkarten (Startseite, Eventseite) ist das Firmenlogo bei vergangenen Events schwarz-weiss, damit sie sich klar von kommenden abheben.
+- Speaker Events: Auf den Eventkarten (Startseite, Eventseite) ist das Firmenlogo bei vergangenen Events ausgegraut (schwarz-weiss und blasser), damit sie sich klar von kommenden abheben.
 
 ### Geändert (2026-11-28, Event-Rückblick)
 
