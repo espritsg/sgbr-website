@@ -87,6 +87,13 @@ export function emailLayout({
 <meta name="color-scheme" content="light only">
 <meta name="supported-color-schemes" content="light">
 <title>St. Gallen Business Review</title>
+<style>
+@media only screen and (max-width:540px) {
+  .nl-media, .nl-copy { max-width:100% !important; }
+  .nl-media-pad { padding:4px 0 16px !important; }
+  .nl-media img { width:100% !important; height:auto !important; }
+}
+</style>
 </head>
 <body style="margin:0;padding:0;background:${c.band}">
 ${previewText ? `<div style="display:none;max-height:0;overflow:hidden">${escapeHtml(previewText)}</div>` : ''}

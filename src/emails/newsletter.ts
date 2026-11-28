@@ -82,7 +82,13 @@ function textLink(href: string, label: string): string {
   return `<p style="margin:12px 0 0"><a href="${escapeHtml(href)}" style="color:${emailColors.navy};font-weight:600">${escapeHtml(label)}</a></p>`
 }
 
-/** Image left of the copy (portraits, logos) or large above it (group photos). */
+/**
+ * Image left of the copy (portraits, logos) or large above it (group photos).
+ * "left" is a fluid two-column layout: side by side on wide screens, image above the copy on
+ * phones (like MailPoet). The columns are inline blocks that wrap when the mail is narrower than
+ * 520px, so it also works in apps without media queries; Outlook on Windows gets a table via
+ * conditional comments. On phones the media query in emailLayout widens the image.
+ */
 function imageWithCopy(media: Media | null, position: string | null | undefined, copy: string) {
   const src = media ? emailImageUrl(media) : null
   if (!src) return `<div style="margin:8px 0 28px">${copy}</div>`
@@ -93,10 +99,17 @@ function imageWithCopy(media: Media | null, position: string | null | undefined,
       `${copy}</div>`
     )
   }
+  const textStyle = `font-family:${emailFonts.SANS};font-size:16px;line-height:1.6;color:${emailColors.text}`
   return (
     `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:8px 0 28px"><tr>` +
-    `<td width="150" valign="top" style="width:150px;padding:4px 20px 0 0"><img src="${escapeHtml(src)}" width="150" alt="${alt}" style="display:block;width:150px;height:auto;border:0"></td>` +
-    `<td valign="top">${copy}</td></tr></table>`
+    `<td valign="top" style="font-size:0;line-height:0">` +
+    `<!--[if mso]><table role="presentation" width="520" cellpadding="0" cellspacing="0"><tr><td width="170" valign="top"><![endif]-->` +
+    `<div class="nl-media" style="display:inline-block;width:100%;max-width:170px;vertical-align:top">` +
+    `<div class="nl-media-pad" style="padding:4px 20px 16px 0"><img src="${escapeHtml(src)}" width="150" alt="${alt}" style="display:block;width:150px;max-width:100%;height:auto;border:0"></div></div>` +
+    `<!--[if mso]></td><td width="350" valign="top"><![endif]-->` +
+    `<div class="nl-copy" style="display:inline-block;width:100%;max-width:350px;vertical-align:top;${textStyle}">${copy}</div>` +
+    `<!--[if mso]></td></tr></table><![endif]-->` +
+    `</td></tr></table>`
   )
 }
 

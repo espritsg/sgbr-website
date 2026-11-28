@@ -4,6 +4,10 @@ Alle wichtigen Änderungen an diesem Projekt. Format nach [Keep a Changelog](htt
 
 ## [Unveröffentlicht]
 
+### Geändert (2026-11-28, Newsletter auf dem Handy)
+
+- Newsletter: Block „Abschnitt mit Bild“ mit Bild links ist jetzt ein flexibles Zweispalten-Layout. Am Computer bleibt das Bild links neben dem Text, auf dem Handy steht es in voller Breite über dem Text (wie bei MailPoet). Die Spalten brechen auch ohne Media Queries um; Outlook für Windows bekommt per bedingtem Kommentar eine Tabelle.
+
 ### Geändert (2026-11-27, Rückmeldung des Boards)
 
 - Speaker Events: Rückblick mit Titel, Einleitung und Kapiteln (Foto, Überschrift, Text) als Slideshow auf der Eventseite, bei vergangenen Events direkt unter dem Kopf. Neue Felder `recapTitle`, `recapIntro`, `recapChapters`; `gallery` heisst im Admin „Weitere Fotos“.

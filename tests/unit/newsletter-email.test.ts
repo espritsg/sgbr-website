@@ -87,6 +87,15 @@ describe('newsletter email', () => {
     )
   })
 
+  it('puts the image above the copy on phones', () => {
+    const html = renderNewsletter(newsletter(), 'en', { address: 'St. Gallen' }).html(links)
+    // Fluid columns that wrap on narrow screens, plus a table for Outlook on Windows.
+    expect(html).toContain('class="nl-media"')
+    expect(html).toContain('class="nl-copy"')
+    expect(html).toContain('<!--[if mso]>')
+    expect(html).toContain('@media only screen and (max-width:540px)')
+  })
+
   it('links further articles once, without an extra button', () => {
     const html = renderNewsletter(newsletter({ content: null, featuredPosts: [post] }), 'en', {
       address: 'St. Gallen',
