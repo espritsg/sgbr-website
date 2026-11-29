@@ -4,6 +4,11 @@ Alle wichtigen Änderungen an diesem Projekt. Format nach [Keep a Changelog](htt
 
 ## [Unveröffentlicht]
 
+### Behoben (2026-11-29, KI-Apps verbinden)
+
+- „Erlauben“ beim Verbinden einer KI-App meldete immer „Die Anfrage ist abgelaufen“: Die Seite schickte wegen `Referrer-Policy: no-referrer` beim Absenden `Origin: null`, und Payload ignorierte deshalb das Login-Cookie. Jetzt `same-origin`. Fehlender Login und abgelaufene Anfrage haben getrennte Meldungen.
+- Die Seite „Erlauben“ sieht jetzt aus wie der Admin-Login (Farben, Schrift, Knöpfe, SGBR-Logo, hell/dunkel nach Admin-Einstellung).
+
 ### Hinzugefügt (2026-11-29, KI-Apps mit Admin-Login)
 
 - MCP: Claude, ChatGPT und andere KI-Apps lassen sich als eigener Connector mit `<Website>/api/mcp` verbinden. Angemeldet wird mit dem normalen Admin-Konto (OAuth 2.1 mit PKCE, Seite „Erlauben“), ohne API-Key ([docs/mcp.md](docs/mcp.md), [ADR 0023](docs/entscheidungen/0023-mcp-oauth.md)).

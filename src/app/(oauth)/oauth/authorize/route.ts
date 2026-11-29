@@ -1,7 +1,7 @@
 import { headers as nextHeaders } from 'next/headers'
 
 import { getRole } from '@/access/roles'
-import { consentPage, errorPage } from '@/lib/mcp/consentPage'
+import { adminThemeFromRequest, consentPage, errorPage } from '@/lib/mcp/consentPage'
 import { readParams } from '@/lib/mcp/http'
 import {
   authorizeParamsToForm,
@@ -38,9 +38,10 @@ function redirectTo(location: string, status: 302 | 303 = 302): Response {
  */
 export async function GET(request: Request) {
   const url = new URL(request.url)
+  const theme = adminThemeFromRequest(request)
   const validation = validateAuthorizeParams(url.searchParams)
   if (!validation.ok) {
-    if (!validation.redirect) return errorPage(validation.description)
+    if (!validation.redirect) return errorPage(validation.description, 400, theme)
     return redirectTo(
       buildRedirect(validation.redirectUri, {
         error: validation.error,
@@ -63,19 +64,21 @@ export async function GET(request: Request) {
     userName: user.name || user.email,
     role: getRole(user)!,
     formFields: { ...authorizeParamsToForm(params), consent: consentToken(user.id, params) },
+    theme,
   })
 }
 
 /** Step 2: the user clicked Allow or Cancel on the consent page. */
 export async function POST(request: Request) {
+  const theme = adminThemeFromRequest(request)
   const origin = request.headers.get('origin')
   if (origin && origin !== 'null' && origin !== new URL(issuerUrl()).origin) {
-    return errorPage('Ungültige Anfrage.', 403)
+    return errorPage('Ungültige Anfrage.', 403, theme)
   }
   const form = await readParams(request)
   const validation = validateAuthorizeParams(form)
   if (!validation.ok) {
-    if (!validation.redirect) return errorPage(validation.description)
+    if (!validation.redirect) return errorPage(validation.description, 400, theme)
     return redirectTo(
       buildRedirect(validation.redirectUri, {
         error: validation.error,
@@ -87,11 +90,11 @@ export async function POST(request: Request) {
   }
   const { params } = validation
   const user = await currentUser()
-  if (!user || !verifyConsentToken(form.get('consent'), user.id, params)) {
-    return errorPage(
-      'Die Anfrage ist abgelaufen. Bitte die Verbindung in der App neu starten.',
-      403,
-    )
+  if (!user) {
+    return errorPage('Du bist im Admin nicht mehr angemeldet.', 403, theme)
+  }
+  if (!verifyConsentToken(form.get('consent'), user.id, params)) {
+    return errorPage('Die Anfrage ist abgelaufen.', 403, theme)
   }
 
   if (form.get('decision') !== 'allow') {

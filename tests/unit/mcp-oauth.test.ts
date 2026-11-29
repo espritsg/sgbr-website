@@ -14,6 +14,7 @@ import {
   verifyConsentToken,
   verifyPkce,
 } from '@/lib/mcp/oauth'
+import { adminThemeFromRequest, consentPage, PAGE_HEADERS } from '@/lib/mcp/consentPage'
 
 beforeAll(() => {
   process.env.PAYLOAD_SECRET ||= 'unit-test-secret'
@@ -187,5 +188,30 @@ describe('PKCE and consent', () => {
     expect(url.searchParams.get('state')).toBe('s')
     expect(url.searchParams.get('iss')).toBe('https://sgbr.example')
     expect(url.searchParams.has('error')).toBe(false)
+  })
+})
+
+describe('consent page', () => {
+  it('sends the Origin on the form post (no-referrer makes it null and Payload drops the cookie)', () => {
+    expect(PAGE_HEADERS['Referrer-Policy']).toBe('same-origin')
+  })
+
+  it('follows the admin theme from the Payload cookie', async () => {
+    const req = (cookie?: string) =>
+      new Request('https://sgbr.example/oauth/authorize', cookie ? { headers: { cookie } } : {})
+    expect(adminThemeFromRequest(req('a=1; payload-theme=dark'))).toBe('dark')
+    expect(adminThemeFromRequest(req('payload-theme=light'))).toBe('light')
+    expect(adminThemeFromRequest(req())).toBeNull()
+    const page = consentPage({
+      appName: 'Claude',
+      appHost: 'claude.ai',
+      userName: 'Ada',
+      role: 'admin',
+      formFields: { state: '"><x>' },
+      theme: 'dark',
+    })
+    const html = await page.text()
+    expect(html).toContain('<html lang="de" data-theme="dark">')
+    expect(html).toContain('value="&quot;&gt;&lt;x&gt;"')
   })
 })
