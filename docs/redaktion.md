@@ -1,6 +1,6 @@
 ---
 description: Anleitung für die Redaktion ohne Technik: Artikel, Ausgaben, Events, Newsletter, Formulare im Payload-Admin
-aktualisiert: 2026-11-27
+aktualisiert: 2026-11-29
 ---
 
 # Anleitung für die Redaktion
@@ -17,6 +17,16 @@ Der Admin liegt unter `/admin`, mit SGBR-Logo auf der Anmeldeseite und im Menü 
 | Advisory Board | nur lesen |
 
 Details: [rollen.md](rollen.md).
+
+## Claude oder ChatGPT verbinden
+
+Eine KI-App kann mit deinem Konto Inhalte lesen und bearbeiten, mit denselben Rechten wie du im Admin.
+
+1. In Claude: Einstellungen → Connectors → „Custom Connector hinzufügen“. Name: `SGBR`, Adresse: Website-Adresse mit `/api/mcp` am Ende, z. B. `https://stgallenbusinessreview.com/api/mcp`.
+2. Es öffnet sich die Website: anmelden (wie im Admin) und **Erlauben** klicken.
+3. Danach im Chat z. B.: „Leg aus diesem Transkript einen Interview-Entwurf an“, „Welche Bilder haben keinen Alt-Text?“, „Ändere im Footer …“.
+
+Die KI speichert normalerweise als Entwurf und fragt vor dem Löschen. Prüfen und veröffentlichen machst du im Admin. Trennen: Einstellungen → KI-Verbindungen → Eintrag löschen. Einsendungen enthalten Personendaten; die nur dann über die KI lesen, wenn es nötig ist. Technik: [mcp.md](mcp.md).
 
 ## Vorschau
 

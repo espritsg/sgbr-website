@@ -50,7 +50,7 @@ Alle Versionen sind fest gepinnt. Updates: [wartung.md](wartung.md).
 | Live Preview | `live-preview-react` | Vorschau beim Tippen, pro Sprache |
 | Admin-Leiste | `admin-bar` | „Bearbeiten“ auf der Website für Eingeloggte |
 | Import/Export | `plugin-import-export` | CSV/JSON-Export als Backup und für Auswertungen |
-| MCP | `plugin-mcp` | Zugriff für KI-Agents, standardmässig aus (`MCP_ENABLED`) |
+| MCP | `plugin-mcp` | Zugriff für KI-Apps mit Admin-Login (OAuth), [mcp.md](mcp.md) |
 | Entwürfe, Versionen, Autosave, geplantes Veröffentlichen | Kern | Redaktionsablauf |
 | Join-Felder | Kern | Personenseiten, Ausgaben mit ihren Artikeln |
 
@@ -81,7 +81,7 @@ Alles Zeitgesteuerte läuft über die Payload Jobs Queue, ausgelöst von **einem
 ## Statistik und MCP
 
 - Vercel Web Analytics (`@vercel/analytics`) wird nur auf Vercel in Produktion eingebunden (`VERCEL_ENV=production`), ohne Cookies.
-- MCP: `MCP_ENABLED=true` schaltet `/api/mcp` ein. Zugriff über API-Keys, die der Admin unter Einstellungen → MCP-API-Keys pro Collection und Aktion freigibt. Freigegeben sind `find`, `create`, `update` für Artikel, Personen, Events, Medien, kein `delete`, keine Benutzer. Empfehlung: Keys nur für Entwürfe nutzen, ein Mensch veröffentlicht. Ist MCP aus, bleibt die Tabelle für die Keys im Schema, damit das Einschalten keine Migration braucht.
+- MCP: `/api/mcp` für KI-Apps wie Claude und ChatGPT, Login mit dem normalen Admin-Konto über OAuth, Rechte wie im Admin. Standardmässig an, `MCP_ENABLED=false` schaltet ab. Details: [mcp.md](mcp.md), [ADR 0023](entscheidungen/0023-mcp-oauth.md).
 
 ## Lokal ohne Konten
 

@@ -1,6 +1,6 @@
 ---
 description: Karte der Doku der SGBR-Website, eine Zeile pro Datei
-aktualisiert: 2026-11-22
+aktualisiert: 2026-11-29
 ---
 
 # Doku-Index
@@ -19,5 +19,6 @@ aktualisiert: 2026-11-22
 | [migration.md](migration.md) | Dev-Import und finale Migration aus WordPress |
 | [deployment.md](deployment.md) | Vercel, Variablen, DNS, Resend, Checkliste Livegang |
 | [wartung.md](wartung.md) | Updates, Backups, Semesterwechsel |
+| [mcp.md](mcp.md) | KI-Apps (Claude, ChatGPT) mit dem Admin-Login verbinden, OAuth |
 | [redaktion.md](redaktion.md) | Anleitung für die Redaktion, ohne Technik |
 | [entscheidungen/](entscheidungen/) | Entscheidungen (ADR), je Datei `NNNN-titel.md` |

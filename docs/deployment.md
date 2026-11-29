@@ -26,7 +26,7 @@ Alle Variablen stehen mit Kommentar in [`.env.example`](../.env.example). In Ver
 | `EMAIL_FROM` | nein | Absender normaler Mails, Standard `St. Gallen Business Review <editorial@stgallenbusinessreview.com>` |
 | `NEWSLETTER_FROM` | nein | Absender Newsletter, Standard `…<newsletter@news.stgallenbusinessreview.com>` |
 | `NEWSLETTER_REPLY_TO` | nein | Antwortadresse Newsletter |
-| `MCP_ENABLED` | nein | `true` schaltet `/api/mcp` ein, Standard aus |
+| `MCP_ENABLED` | nein | `false` schaltet `/api/mcp` (KI-Apps, [mcp.md](mcp.md)) ab, Standard an |
 | `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL` | nein | nur für Import- und Migrationsskript (lokal), nicht in Vercel nötig |
 
 Nur lokal: `DATABASE_URL_TEST`, `DEV_SEED_PASSWORD`, `UPLOADS_DIR`, `MAIL_PREVIEW_DIR`, `IMPORT_LIMIT`, `DEV_IMPORT_SOURCE`, `MIGRATION_*`, `CHECK_*`.
@@ -80,6 +80,7 @@ Offene Punkte aus den Specs (blockieren den Bau nicht):
 - [ ] Wer pflegt die Seite technisch nach der aktuellen Betreuung?
 - [ ] Budget für Vercel (Hobby oder Pro), Neon und Resend klären (Resend Marketing gratis bis 1000 Kontakte), Preise vorher prüfen. Vercel Hobby ist laut Vercel nur für nicht-kommerzielle Nutzung. Mit Pro kann der Cron häufiger laufen (`vercel.json`, z. B. alle 5 Minuten).
 - [ ] Deadline festlegen (z. B. nächste Ausgabe).
+- [ ] Nach dem Wechsel von `NEXT_PUBLIC_SERVER_URL` auf die eigene Domain: alle, die Claude oder ChatGPT verbunden haben, verbinden neu mit `https://stgallenbusinessreview.com/api/mcp` ([mcp.md](mcp.md)).
 - [ ] Wer hat Zugang zum GitHub-Konto `espritsg`, zu Resend und zu All-Inkl (Hosting/DNS)?
 - [ ] Code des Child-Themes (laut Call von Thierry) beschaffen, falls noch Details fehlen.
 - [ ] Rolle von Jannis (ESPRIT) klären.

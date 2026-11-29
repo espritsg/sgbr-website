@@ -135,6 +135,30 @@ export const internalAccess: CollectionAccess = {
   delete: isAdmin,
 }
 
+/**
+ * AI connections (MCP via OAuth, docs/mcp.md): everyone sees and disconnects their own,
+ * the admin sees and disconnects all. Only the OAuth endpoints create and change them.
+ */
+const ownConnectionOrAdmin: Access = ({ req }) => {
+  if (hasRole(req.user, 'admin')) return true
+  if (!getRole(req.user) || !req.user) return false
+  return { user: { equals: req.user.id } }
+}
+
+export const mcpConnectionAccess: CollectionAccess = {
+  read: ownConnectionOrAdmin,
+  create: nobody,
+  update: nobody,
+  delete: ownConnectionOrAdmin,
+}
+
+/** Token hashes of AI connections are never readable through any API. */
+export const secretFieldAccess: { read: FieldAccess; create: FieldAccess; update: FieldAccess } = {
+  read: () => false,
+  create: () => false,
+  update: () => false,
+}
+
 /** Users: only the admin creates and deletes; everyone else sees and edits only themselves. */
 const selfOrAdmin: Access = ({ req }) => {
   if (hasRole(req.user, 'admin')) return true

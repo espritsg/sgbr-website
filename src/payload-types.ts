@@ -79,6 +79,7 @@ export interface Config {
     newsletters: Newsletter;
     'application-files': ApplicationFile;
     'rate-limits': RateLimit;
+    'mcp-connections': McpConnection;
     users: User;
     redirects: Redirect;
     search: Search;
@@ -117,6 +118,7 @@ export interface Config {
     newsletters: NewslettersSelect<false> | NewslettersSelect<true>;
     'application-files': ApplicationFilesSelect<false> | ApplicationFilesSelect<true>;
     'rate-limits': RateLimitsSelect<false> | RateLimitsSelect<true>;
+    'mcp-connections': McpConnectionsSelect<false> | McpConnectionsSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     search: SearchSelect<false> | SearchSelect<true>;
@@ -989,6 +991,30 @@ export interface RateLimit {
   createdAt: string;
 }
 /**
+ * Apps like Claude or ChatGPT that may access the content with a user account. Deleting disconnects the app immediately.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "mcp-connections".
+ */
+export interface McpConnection {
+  id: number;
+  clientName: string;
+  user?: (number | null) | User;
+  redirectHost?: string | null;
+  lastUsedAt?: string | null;
+  clientId?: string | null;
+  redirectUri?: string | null;
+  codeHash?: string | null;
+  codeChallenge?: string | null;
+  codeExpiresAt?: string | null;
+  accessTokenHash?: string | null;
+  accessTokenExpiresAt?: string | null;
+  refreshTokenHash?: string | null;
+  refreshTokenExpiresAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
@@ -1228,6 +1254,10 @@ export interface PayloadMcpApiKey {
      * Allow clients to update posts.
      */
     update?: boolean | null;
+    /**
+     * Allow clients to delete posts.
+     */
+    delete?: boolean | null;
   };
   people?: {
     /**
@@ -1242,6 +1272,28 @@ export interface PayloadMcpApiKey {
      * Allow clients to update people.
      */
     update?: boolean | null;
+    /**
+     * Allow clients to delete people.
+     */
+    delete?: boolean | null;
+  };
+  issues?: {
+    /**
+     * Allow clients to find issues.
+     */
+    find?: boolean | null;
+    /**
+     * Allow clients to create issues.
+     */
+    create?: boolean | null;
+    /**
+     * Allow clients to update issues.
+     */
+    update?: boolean | null;
+    /**
+     * Allow clients to delete issues.
+     */
+    delete?: boolean | null;
   };
   events?: {
     /**
@@ -1256,6 +1308,64 @@ export interface PayloadMcpApiKey {
      * Allow clients to update events.
      */
     update?: boolean | null;
+    /**
+     * Allow clients to delete events.
+     */
+    delete?: boolean | null;
+  };
+  topics?: {
+    /**
+     * Allow clients to find topics.
+     */
+    find?: boolean | null;
+    /**
+     * Allow clients to create topics.
+     */
+    create?: boolean | null;
+    /**
+     * Allow clients to update topics.
+     */
+    update?: boolean | null;
+    /**
+     * Allow clients to delete topics.
+     */
+    delete?: boolean | null;
+  };
+  teamMembers?: {
+    /**
+     * Allow clients to find team-members.
+     */
+    find?: boolean | null;
+    /**
+     * Allow clients to create team-members.
+     */
+    create?: boolean | null;
+    /**
+     * Allow clients to update team-members.
+     */
+    update?: boolean | null;
+    /**
+     * Allow clients to delete team-members.
+     */
+    delete?: boolean | null;
+  };
+  pages?: {
+    /**
+     * Allow clients to find pages.
+     */
+    find?: boolean | null;
+    /**
+     * Allow clients to create pages.
+     */
+    create?: boolean | null;
+    /**
+     * Allow clients to update pages.
+     */
+    update?: boolean | null;
+    /**
+     * Allow clients to delete pages.
+     */
+    delete?: boolean | null;
   };
   media?: {
     /**
@@ -1268,6 +1378,122 @@ export interface PayloadMcpApiKey {
     create?: boolean | null;
     /**
      * Allow clients to update media.
+     */
+    update?: boolean | null;
+    /**
+     * Allow clients to delete media.
+     */
+    delete?: boolean | null;
+  };
+  newsletters?: {
+    /**
+     * Allow clients to find newsletters.
+     */
+    find?: boolean | null;
+    /**
+     * Allow clients to create newsletters.
+     */
+    create?: boolean | null;
+    /**
+     * Allow clients to update newsletters.
+     */
+    update?: boolean | null;
+    /**
+     * Allow clients to delete newsletters.
+     */
+    delete?: boolean | null;
+  };
+  forms?: {
+    /**
+     * Allow clients to find forms.
+     */
+    find?: boolean | null;
+    /**
+     * Allow clients to create forms.
+     */
+    create?: boolean | null;
+    /**
+     * Allow clients to update forms.
+     */
+    update?: boolean | null;
+    /**
+     * Allow clients to delete forms.
+     */
+    delete?: boolean | null;
+  };
+  formSubmissions?: {
+    /**
+     * Allow clients to find form-submissions.
+     */
+    find?: boolean | null;
+    /**
+     * Allow clients to create form-submissions.
+     */
+    create?: boolean | null;
+    /**
+     * Allow clients to update form-submissions.
+     */
+    update?: boolean | null;
+    /**
+     * Allow clients to delete form-submissions.
+     */
+    delete?: boolean | null;
+  };
+  redirects?: {
+    /**
+     * Allow clients to find redirects.
+     */
+    find?: boolean | null;
+    /**
+     * Allow clients to create redirects.
+     */
+    create?: boolean | null;
+    /**
+     * Allow clients to update redirects.
+     */
+    update?: boolean | null;
+    /**
+     * Allow clients to delete redirects.
+     */
+    delete?: boolean | null;
+  };
+  homepage?: {
+    /**
+     * Allow clients to find homepage global.
+     */
+    find?: boolean | null;
+    /**
+     * Allow clients to update homepage global.
+     */
+    update?: boolean | null;
+  };
+  header?: {
+    /**
+     * Allow clients to find header global.
+     */
+    find?: boolean | null;
+    /**
+     * Allow clients to update header global.
+     */
+    update?: boolean | null;
+  };
+  footer?: {
+    /**
+     * Allow clients to find footer global.
+     */
+    find?: boolean | null;
+    /**
+     * Allow clients to update footer global.
+     */
+    update?: boolean | null;
+  };
+  siteSettings?: {
+    /**
+     * Allow clients to find site-settings global.
+     */
+    find?: boolean | null;
+    /**
+     * Allow clients to update site-settings global.
      */
     update?: boolean | null;
   };
@@ -1440,6 +1666,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'rate-limits';
         value: number | RateLimit;
+      } | null)
+    | ({
+        relationTo: 'mcp-connections';
+        value: number | McpConnection;
       } | null)
     | ({
         relationTo: 'users';
@@ -1880,6 +2110,27 @@ export interface RateLimitsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "mcp-connections_select".
+ */
+export interface McpConnectionsSelect<T extends boolean = true> {
+  clientName?: T;
+  user?: T;
+  redirectHost?: T;
+  lastUsedAt?: T;
+  clientId?: T;
+  redirectUri?: T;
+  codeHash?: T;
+  codeChallenge?: T;
+  codeExpiresAt?: T;
+  accessTokenHash?: T;
+  accessTokenExpiresAt?: T;
+  refreshTokenHash?: T;
+  refreshTokenExpiresAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users_select".
  */
 export interface UsersSelect<T extends boolean = true> {
@@ -2176,6 +2427,7 @@ export interface PayloadMcpApiKeysSelect<T extends boolean = true> {
         find?: T;
         create?: T;
         update?: T;
+        delete?: T;
       };
   people?:
     | T
@@ -2183,6 +2435,15 @@ export interface PayloadMcpApiKeysSelect<T extends boolean = true> {
         find?: T;
         create?: T;
         update?: T;
+        delete?: T;
+      };
+  issues?:
+    | T
+    | {
+        find?: T;
+        create?: T;
+        update?: T;
+        delete?: T;
       };
   events?:
     | T
@@ -2190,12 +2451,94 @@ export interface PayloadMcpApiKeysSelect<T extends boolean = true> {
         find?: T;
         create?: T;
         update?: T;
+        delete?: T;
+      };
+  topics?:
+    | T
+    | {
+        find?: T;
+        create?: T;
+        update?: T;
+        delete?: T;
+      };
+  teamMembers?:
+    | T
+    | {
+        find?: T;
+        create?: T;
+        update?: T;
+        delete?: T;
+      };
+  pages?:
+    | T
+    | {
+        find?: T;
+        create?: T;
+        update?: T;
+        delete?: T;
       };
   media?:
     | T
     | {
         find?: T;
         create?: T;
+        update?: T;
+        delete?: T;
+      };
+  newsletters?:
+    | T
+    | {
+        find?: T;
+        create?: T;
+        update?: T;
+        delete?: T;
+      };
+  forms?:
+    | T
+    | {
+        find?: T;
+        create?: T;
+        update?: T;
+        delete?: T;
+      };
+  formSubmissions?:
+    | T
+    | {
+        find?: T;
+        create?: T;
+        update?: T;
+        delete?: T;
+      };
+  redirects?:
+    | T
+    | {
+        find?: T;
+        create?: T;
+        update?: T;
+        delete?: T;
+      };
+  homepage?:
+    | T
+    | {
+        find?: T;
+        update?: T;
+      };
+  header?:
+    | T
+    | {
+        find?: T;
+        update?: T;
+      };
+  footer?:
+    | T
+    | {
+        find?: T;
+        update?: T;
+      };
+  siteSettings?:
+    | T
+    | {
+        find?: T;
         update?: T;
       };
   updatedAt?: T;
@@ -2473,6 +2816,7 @@ export interface TaskDailyMaintenance {
     submissionsDeleted?: number | null;
     applicationFilesDeleted?: number | null;
     rateLimitEntriesDeleted?: number | null;
+    mcpConnectionsDeleted?: number | null;
     oldJobsDeleted?: number | null;
   };
 }
@@ -2497,6 +2841,7 @@ export interface TaskCreateCollectionExport {
       | 'newsletters'
       | 'application-files'
       | 'rate-limits'
+      | 'mcp-connections'
       | 'users'
       | 'redirects'
       | 'search'

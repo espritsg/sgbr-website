@@ -21,11 +21,11 @@ export default function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Locale routing for everything except Payload's API, files, feeds for espritsg.ch,
+  // Locale routing for everything except Payload's API, the MCP login (/oauth), files, feeds for espritsg.ch,
   // legacy WordPress paths and static assets. /admin is matched only to set the
   // admin language. See docs/urls-und-weiterleitungen.md.
   matcher: [
     '/admin/:path*',
-    '/((?!api|admin|files|wp-content|issues|category|next|_next|_vercel|feed|sitemap.xml|robots.txt|favicon.ico|.*\\..*).*)',
+    '/((?!api|admin|oauth|files|wp-content|issues|category|next|_next|_vercel|feed|sitemap.xml|robots.txt|favicon.ico|.*\\..*).*)',
   ],
 }

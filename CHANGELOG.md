@@ -4,6 +4,13 @@ Alle wichtigen Änderungen an diesem Projekt. Format nach [Keep a Changelog](htt
 
 ## [Unveröffentlicht]
 
+### Hinzugefügt (2026-11-29, KI-Apps mit Admin-Login)
+
+- MCP: Claude, ChatGPT und andere KI-Apps lassen sich als eigener Connector mit `<Website>/api/mcp` verbinden. Angemeldet wird mit dem normalen Admin-Konto (OAuth 2.1 mit PKCE, Seite „Erlauben“), ohne API-Key ([docs/mcp.md](docs/mcp.md), [ADR 0023](docs/entscheidungen/0023-mcp-oauth.md)).
+- Die App arbeitet mit den Rechten der angemeldeten Person, für alle Collections und Globals des Admins (auch Seiten, Header, Footer, Startseite), ausser Benutzern und internen Tabellen.
+- Neue Collection `mcp-connections` (Einstellungen → KI-Verbindungen): jeder sieht und trennt seine Verbindungen, der Admin alle. Der tägliche Job räumt abgelaufene auf.
+- MCP ist jetzt standardmässig an (`MCP_ENABLED=false` schaltet ab). Die MCP-API-Keys sind versteckt und werden nicht mehr benutzt.
+
 ### Geändert (2026-11-29, Header auf dem Handy)
 
 - Header: Auf dem Handy steht links oben jetzt das Datum (mit kurzem Monatsnamen), damit die Zeile neben Suche, Sprache, Darstellung und Menü nicht leer wirkt.

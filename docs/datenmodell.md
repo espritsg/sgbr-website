@@ -71,11 +71,12 @@ Jede routbare Collection hat ein `slug`-Feld: eindeutig, **nicht** lokalisiert, 
 - `redirects`: Einzelfälle, die die Redaktion anlegt (Ziel: Artikel, Seiten, Ausgaben, Events, Personen, Themen oder URL).
 - `search`: Suchindex für Artikel, Ausgaben, Events, Personen, pro Sprache, mit `slug` und `excerpt`.
 - `exports`, `imports`: Import/Export-Plugin. Export für Artikel, Personen, Ausgaben, Events, Themen, Team und Einsendungen (Abonnenten: Export in Resend). Import ist ausgeschaltet.
-- `payload-mcp-api-keys`: API-Keys für MCP, nur Admin. Bleibt im Schema, auch wenn MCP aus ist.
+- `payload-mcp-api-keys`: API-Keys des MCP-Plugins. Nicht benutzt (Login über OAuth, [mcp.md](mcp.md)), versteckt und nicht befüllbar; bleibt im Schema, weil das Plugin sie immer anlegt.
 - `payload-jobs`: Hintergrund-Jobs ([architektur.md](architektur.md)).
 
 ## Intern
 
+- `mcp-connections` (Admin: Einstellungen → KI-Verbindungen): eine Zeile pro verbundener KI-App und Benutzer: `clientName`, `user`, `redirectHost`, `lastUsedAt`; dazu Hashes von Code, Access- und Refresh-Token mit Ablaufzeit (über keine API lesbar). Löschen trennt die App ([mcp.md](mcp.md)).
 - `rate-limits`: Zähler pro gehashter IP und Zweck ([ADR 0005](entscheidungen/0005-rate-limit-postgres.md)), im Admin versteckt.
 - `users`: `name`, `email`, `role` (admin, board, editor, advisory; [rollen.md](rollen.md)), `teamMember` → team-members. Der allererste Benutzer wird automatisch Admin.
 

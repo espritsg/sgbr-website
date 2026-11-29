@@ -1,6 +1,6 @@
 import { formBuilderPlugin } from '@payloadcms/plugin-form-builder'
 import { importExportPlugin } from '@payloadcms/plugin-import-export'
-import { mcpPlugin } from '@payloadcms/plugin-mcp'
+import { type MCPPluginConfig, mcpPlugin } from '@payloadcms/plugin-mcp'
 import { redirectsPlugin } from '@payloadcms/plugin-redirects'
 import { searchPlugin } from '@payloadcms/plugin-search'
 import { seoPlugin } from '@payloadcms/plugin-seo'
@@ -11,17 +11,68 @@ import {
   formAccess,
   formSubmissionAccess,
   isAdmin,
+  nobody,
   redirectAccess,
   searchAccess,
 } from '@/access/permissions'
 import { formsGroup, settingsGroup } from '@/collections/shared'
 import { formEmailTemplate } from '@/lib/forms/formEmail'
+import { mcpOverrideAuth, withOAuthChallenge } from '@/lib/mcp/access'
 import { guardSubmission } from '@/lib/forms/submissionGuard'
 import { storagePlugins } from '@/lib/storage'
 
 import { searchBeforeSync } from './searchSync'
 
-const isMcpEnabled = process.env.MCP_ENABLED === 'true'
+// On unless explicitly switched off (docs/mcp.md).
+const isMcpEnabled = process.env.MCP_ENABLED !== 'false'
+
+const all = { find: true, create: true, update: true, delete: true }
+const findAndUpdate = { find: true, update: true }
+
+/**
+ * What the MCP endpoint offers: every collection and global of the admin except users
+ * and internal tables. Whether a user really gets a tool depends on their role
+ * (src/lib/mcp/access.ts).
+ */
+const mcpEntities = {
+  collections: {
+    posts: {
+      enabled: all,
+      description: 'Articles: interviews, essays, news. Bilingual (locale en/de).',
+    },
+    people: { enabled: all, description: 'People: interview partners, speakers, authors.' },
+    issues: { enabled: all, description: 'Print issues of the magazine.' },
+    events: { enabled: all, description: 'Events with speakers, registration form and recap.' },
+    topics: { enabled: all, description: 'Topics (categories) for articles.' },
+    'team-members': { enabled: all, description: 'Team page: members of the SGBR team.' },
+    pages: { enabled: all, description: 'Static pages built from blocks (about, contact, …).' },
+    media: { enabled: all, description: 'Images and files with alt text.' },
+    newsletters: {
+      enabled: all,
+      description: 'Newsletter texts. Sending happens in the admin, never via MCP.',
+    },
+    forms: { enabled: all, description: 'Forms (e.g. event registration).' },
+    'form-submissions': {
+      enabled: all,
+      description: 'Submissions of forms. Contains personal data.',
+    },
+    redirects: { enabled: all, description: 'URL redirects.' },
+  },
+  globals: {
+    homepage: { enabled: findAndUpdate, description: 'Homepage layout and featured content.' },
+    header: { enabled: findAndUpdate, description: 'Site header navigation.' },
+    footer: { enabled: findAndUpdate, description: 'Site footer.' },
+    'site-settings': { enabled: findAndUpdate, description: 'Site settings.' },
+  },
+} satisfies Pick<MCPPluginConfig, 'collections' | 'globals'>
+
+const mcpInstructions = [
+  'This is the CMS of the St. Gallen Business Review (SGBR) website, with the permissions of the logged-in user.',
+  'Content is bilingual: pass locale "en" or "de". Each document has an original language; the other language falls back to it.',
+  'Save new or changed content as draft (draft: true) unless the user explicitly asks to publish.',
+  'Never delete anything or schedule a newsletter unless the user explicitly asks for it, and confirm first.',
+  'Rich text fields use the Lexical JSON format; read an existing document first to copy its structure.',
+].join(' ')
 
 export function plugins(): Plugin[] {
   return [
@@ -173,21 +224,26 @@ export function plugins(): Plugin[] {
       }),
     }),
 
-    // Built in, off by default (MCP_ENABLED=false). When disabled, the plugin keeps its
-    // collections in the schema so turning it on needs no migration.
+    // AI apps (Claude, ChatGPT) via /api/mcp, login with the normal admin account over
+    // OAuth (docs/mcp.md). Each user gets the tools for exactly what their role may do.
     mcpPlugin({
       disabled: !isMcpEnabled,
-      collections: {
-        posts: { enabled: { find: true, create: true, update: true, delete: false } },
-        people: { enabled: { find: true, create: true, update: true, delete: false } },
-        events: { enabled: { find: true, create: true, update: true, delete: false } },
-        media: { enabled: { find: true, create: true, update: true, delete: false } },
+      ...mcpEntities,
+      overrideAuth: mcpOverrideAuth(mcpEntities),
+      mcp: {
+        serverOptions: {
+          serverInfo: { name: 'SGBR', version: '1.0.0' },
+          instructions: mcpInstructions,
+        },
       },
+      // The plugin's own API keys are not used (login is OAuth); the collection stays in
+      // the schema because the plugin always adds it, but is hidden and cannot be filled.
       overrideApiKeyCollection: (collection) => ({
         ...collection,
-        access: { read: isAdmin, create: isAdmin, update: isAdmin, delete: isAdmin },
-        admin: { ...collection.admin, group: settingsGroup },
+        access: { read: isAdmin, create: nobody, update: nobody, delete: isAdmin },
+        admin: { ...collection.admin, group: settingsGroup, hidden: true },
       }),
     }),
+    withOAuthChallenge,
   ]
 }

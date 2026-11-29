@@ -1,6 +1,7 @@
 import { ApplicationFiles } from './application-files'
 import { Events } from './events'
 import { Issues } from './issues'
+import { McpConnections } from './mcp-connections'
 import { Media } from './media'
 import { Newsletters } from './newsletters'
 import { Pages } from './pages'
@@ -24,5 +25,6 @@ export const collections = [
   Newsletters,
   ApplicationFiles,
   RateLimits,
+  McpConnections,
   Users,
 ]
