@@ -16,6 +16,9 @@ const nextConfig: NextConfig = {
   skipTrailingSlashRedirect: true,
   redirects: async () => legacyRedirects(),
   images: {
+    // Vercel Hobby limits image transformations per month; Payload already
+    // generates the sizes we need, so images are served as-is (ADR 0024).
+    unoptimized: true,
     localPatterns: [{ pathname: '/api/media/file/**' }, { pathname: '/files/**' }],
     // Media on Cloudflare R2 (public bucket, ADR 0022); a custom domain goes here too.
     remotePatterns: [

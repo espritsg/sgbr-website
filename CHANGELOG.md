@@ -4,6 +4,10 @@ Alle wichtigen Änderungen an diesem Projekt. Format nach [Keep a Changelog](htt
 
 ## [Unveröffentlicht]
 
+### Behoben (2026-12-01, Bilder)
+
+- Bilder fehlten, weil das monatliche Kontingent der Bildoptimierung von Vercel (Hobby) aufgebraucht war. `next/image` optimiert nicht mehr (`images.unoptimized`), ausgeliefert werden direkt die von Payload erzeugten Grössen (`thumbnail`, `card`, `hero`, `og`) aus R2 ([ADR 0024](docs/entscheidungen/0024-ohne-bildoptimierung.md)).
+
 ### Behoben (2026-11-29, KI-Apps verbinden)
 
 - „Erlauben“ beim Verbinden einer KI-App meldete immer „Die Anfrage ist abgelaufen“: Die Seite schickte wegen `Referrer-Policy: no-referrer` beim Absenden `Origin: null`, und Payload ignorierte deshalb das Login-Cookie. Jetzt `same-origin`. Fehlender Login und abgelaufene Anfrage haben getrennte Meldungen.
