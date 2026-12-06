@@ -30,10 +30,13 @@ export default async function StaticPage({ params }: Props) {
     await redirectFromCms([`/${locale}/${slug}`, `/${slug}`], locale)
     notFound()
   }
+  // The title aligns with the first block: narrow above running text, full content
+  // width above wide blocks such as the team grid (About).
+  const narrowTitle = !page.layout?.length || page.layout[0]?.blockType === 'richText'
   return (
     <>
       <AdminBarDocument collection="pages" id={page.id} label={page.title} />
-      <PageTitle title={page.title} narrow />
+      <PageTitle title={page.title} narrow={narrowTitle} />
       <RenderBlocks blocks={page.layout} />
     </>
   )

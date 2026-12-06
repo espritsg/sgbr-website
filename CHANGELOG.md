@@ -4,6 +4,10 @@ Alle wichtigen Änderungen an diesem Projekt. Format nach [Keep a Changelog](htt
 
 ## [Unveröffentlicht]
 
+### Geändert (2026-12-06, Seitentitel)
+
+- Seiten aus `pages`: Der Titel steht nur noch in der schmalen Textspalte, wenn die Seite mit Text beginnt. Beginnt sie mit einem breiten Block (z. B. Team-Raster auf «About»), steht er linksbündig auf voller Inhaltsbreite wie die Rubrik-Überschriften.
+
 ### Behoben (2026-12-01, Bilder)
 
 - Bilder fehlten, weil das monatliche Kontingent der Bildoptimierung von Vercel (Hobby) aufgebraucht war. `next/image` optimiert nicht mehr (`images.unoptimized`), ausgeliefert werden direkt die von Payload erzeugten Grössen (`thumbnail`, `card`, `hero`, `og`) aus R2 ([ADR 0024](docs/entscheidungen/0024-ohne-bildoptimierung.md)).

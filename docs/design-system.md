@@ -109,7 +109,7 @@ Ein ruhiges, eckiges Zeitungsdesign nach dem Muster von NYT (Raster, Linien), FA
 | Formular-Pop-up | `forms/FormDialog.tsx` | Bewerbungen öffnen sich als Dialog (`FormDialogButton` mehrfach pro Seite möglich, Link auf `#apply-form` öffnet ihn direkt) |
 | Seitenzahlen | `ui/Pagination.tsx` | höchstens 5 Zahlen um die aktuelle Seite, Pfeile für vor/zurück (`src/lib/pagination.ts`) |
 | Ausgabe | `cards/IssueCard.tsx` | Cover oder typografischer Platzhalter mit Logo |
-| Rubrik | `ui/Section.tsx` | `SectionHeader` (2 px Linie, Titel, „Alle …“), `PageTitle` (ohne eigene Linie und ohne Beschreibung, damit nie zwei Linien übereinander stehen), `ArrowLink`, `BackLink` |
+| Rubrik | `ui/Section.tsx` | `SectionHeader` (2 px Linie, Titel, „Alle …“), `PageTitle` (ohne eigene Linie und ohne Beschreibung, damit nie zwei Linien übereinander stehen; auf Seiten aus `pages` schmal wie der Fliesstext, wenn der erste Block Text ist, sonst volle Inhaltsbreite), `ArrowLink`, `BackLink` |
 | Buttons | `ui/Button.tsx` | `primary`, `secondary`, `ghost`, eckig, mit Ladezustand; `iconButtonClass` für Icon-Buttons (Hover-Fläche) |
 | Icons | `ui/icons.ts` | alle aus **Phosphor** (`@phosphor-icons/react`, Gewicht regular), einzeln importiert; keine eigenen SVGs, keine Pfeil-Zeichen im Text ([ADR 0019](entscheidungen/0019-icons-phosphor.md)) |
 | Social Links | `ui/SocialLinks.tsx` | Icon + Name (LinkedIn, Instagram, YouTube, X, Spotify), Footer und Menü |
