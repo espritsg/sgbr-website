@@ -98,18 +98,28 @@ export function PageTitle({
   title,
   intro,
   narrow = false,
+  action,
   children,
 }: {
   kicker?: string
   title: string
   intro?: string | null
   narrow?: boolean
+  /** Button or link to the right of the title (below it on small screens). */
+  action?: ReactNode
   children?: ReactNode
 }) {
   return (
     <header className={`${narrow ? 'container-reading' : 'container-page'} pb-8 pt-10 md:pt-14`}>
       {kicker && <p className="kicker mb-3">{kicker}</p>}
-      <h1 className="display max-w-4xl">{title}</h1>
+      {action ? (
+        <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
+          <h1 className="display max-w-4xl">{title}</h1>
+          <div className="shrink-0 sm:mb-1.5">{action}</div>
+        </div>
+      ) : (
+        <h1 className="display max-w-4xl">{title}</h1>
+      )}
       {intro && <p className="lead mt-4 max-w-2xl">{intro}</p>}
       {children}
     </header>

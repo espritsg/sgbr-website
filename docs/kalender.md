@@ -18,7 +18,7 @@ Besucher können alle Speaker Events in ihrem eigenen Kalender abonnieren. Neue 
 
 ## Auf der Website
 
-Knopf «Kalender abonnieren» oben auf `/{l}/events`. Er öffnet einen Dialog mit:
+Knopf «Kalender abonnieren» oben auf `/{l}/events`, rechts neben der Überschrift (auf dem Handy darunter). Er öffnet einen Dialog mit:
 
 | Auswahl                         | Link                                                     |
 | ------------------------------- | -------------------------------------------------------- |
@@ -28,7 +28,7 @@ Knopf «Kalender abonnieren» oben auf `/{l}/events`. Er öffnet einen Dialog mi
 | Anderer Kalender                | Adresse zum Kopieren                                     |
 | Kalenderdatei herunterladen     | einmaliger Stand, ohne Aktualisierung                    |
 
-`/{l}/events#subscribe-calendar` öffnet den Dialog direkt (zum Teilen in Newsletter oder Instagram).
+`/{l}/events#subscribe-calendar` öffnet den Dialog direkt (zum Teilen in Newsletter oder Instagram). Der Footer verlinkt so in der Spalte «Folgen» unter den Social Links auf «Kalender abonnieren» (fest im Code, nicht im CMS).
 
 Google und Outlook im Web holen den Feed von ihren Servern. Das geht nur mit der öffentlichen Adresse (`NEXT_PUBLIC_SERVER_URL`), nicht lokal und nicht mit einer Vercel-Vorschau hinter Login.
 

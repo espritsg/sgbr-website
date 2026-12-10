@@ -28,9 +28,7 @@ export default async function EventsPage({ params }: Props) {
   ])
   return (
     <>
-      <PageTitle title={t('title')}>
-        <CalendarSubscribe className="mt-6" />
-      </PageTitle>
+      <PageTitle title={t('title')} action={<CalendarSubscribe />} />
       <section className="container-page">
         <SectionHeader title={t('upcoming')} />
         {upcoming.length ? (
