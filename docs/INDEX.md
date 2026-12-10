@@ -1,6 +1,6 @@
 ---
 description: Karte der Doku der SGBR-Website, eine Zeile pro Datei
-aktualisiert: 2026-11-29
+aktualisiert: 2026-12-10
 ---
 
 # Doku-Index
@@ -13,6 +13,7 @@ aktualisiert: 2026-11-29
 | [sprachen.md](sprachen.md) | `/en` und `/de`, Fallback, Admin-Sprache |
 | [urls-und-weiterleitungen.md](urls-und-weiterleitungen.md) | Routen und Weiterleitungen alter URLs |
 | [esprit-feed.md](esprit-feed.md) | JSON-Feeds für espritsg.ch (Vertrag) |
+| [kalender.md](kalender.md) | Kalender-Feed der Speaker Events zum Abonnieren (iCalendar) |
 | [newsletter.md](newsletter.md) | Anmeldung, Versand, Abmeldung, Archiv |
 | [formulare.md](formulare.md) | Formulare, Event-Bewerbungen, Datei-Upload, Löschfristen |
 | [design-system.md](design-system.md) | Tokens, Dark Mode, Startseite, Komponenten |

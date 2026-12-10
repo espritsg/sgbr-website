@@ -4,6 +4,10 @@ Alle wichtigen Änderungen an diesem Projekt. Format nach [Keep a Changelog](htt
 
 ## [Unveröffentlicht]
 
+### Hinzugefügt (2026-12-10, Kalender abonnieren)
+
+- Speaker Events lassen sich im eigenen Kalender abonnieren: Knopf «Kalender abonnieren» auf `/{l}/events` mit Links für Apple Kalender, Google Kalender und Outlook, Adresse zum Kopieren und Datei zum Herunterladen. Feed unter `/{l}/events/calendar.ics` ([docs/kalender.md](docs/kalender.md)). Events haben keine Endzeit, der Feed setzt 90 Minuten.
+
 ### Geändert (2026-12-06, Seitentitel)
 
 - Seiten aus `pages`: Der Titel steht nur noch in der schmalen Textspalte, wenn die Seite mit Text beginnt. Beginnt sie mit einem breiten Block (z. B. Team-Raster auf «About»), steht er linksbündig auf voller Inhaltsbreite wie die Rubrik-Überschriften.

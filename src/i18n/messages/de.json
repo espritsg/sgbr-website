@@ -119,7 +119,21 @@
     "pastEvent": "Vergangenes Event",
     "recapEyebrow": "Rückblick",
     "recapChapter": "Moment",
-    "recapViewPhoto": "Foto öffnen"
+    "recapViewPhoto": "Foto öffnen",
+    "calendar": {
+      "button": "Kalender abonnieren",
+      "title": "Kalender abonnieren",
+      "intro": "Alle Speaker Events direkt in Ihrem Kalender. Neue Events erscheinen automatisch, sobald wir sie ankündigen.",
+      "apple": "Apple Kalender oder Outlook-App",
+      "google": "Google Kalender",
+      "outlook": "Outlook im Web (Microsoft 365)",
+      "otherTitle": "Anderer Kalender",
+      "otherText": "Fügen Sie diese Adresse in Ihrem Kalender unter «Kalender abonnieren» oder «Per URL hinzufügen» ein.",
+      "copy": "Kopieren",
+      "copied": "Kopiert",
+      "download": "Kalenderdatei herunterladen",
+      "downloadHint": "Die Datei enthält den heutigen Stand und aktualisiert sich nicht."
+    }
   },
   "people": {
     "interviews": "Interviews",

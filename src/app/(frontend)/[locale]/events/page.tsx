@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 
+import { CalendarSubscribe } from '@/components/events/CalendarSubscribe'
 import { EventCard, EventCardGrid, EventRow } from '@/components/events/EventRow'
 import { PageTitle, SectionHeader } from '@/components/ui/Section'
 import type { AppLocale } from '@/i18n/routing'
@@ -27,7 +28,9 @@ export default async function EventsPage({ params }: Props) {
   ])
   return (
     <>
-      <PageTitle title={t('title')} />
+      <PageTitle title={t('title')}>
+        <CalendarSubscribe className="mt-6" />
+      </PageTitle>
       <section className="container-page">
         <SectionHeader title={t('upcoming')} />
         {upcoming.length ? (

@@ -119,7 +119,21 @@
     "pastEvent": "Past event",
     "recapEyebrow": "Looking back",
     "recapChapter": "Moment",
-    "recapViewPhoto": "Open photo"
+    "recapViewPhoto": "Open photo",
+    "calendar": {
+      "button": "Subscribe to calendar",
+      "title": "Subscribe to calendar",
+      "intro": "All speaker events right in your calendar. New events appear automatically as soon as we announce them.",
+      "apple": "Apple Calendar or Outlook app",
+      "google": "Google Calendar",
+      "outlook": "Outlook on the web (Microsoft 365)",
+      "otherTitle": "Other calendar",
+      "otherText": "Paste this address into your calendar under \"Subscribe to calendar\" or \"Add by URL\".",
+      "copy": "Copy",
+      "copied": "Copied",
+      "download": "Download calendar file",
+      "downloadHint": "The file holds today's state and does not update itself."
+    }
   },
   "people": {
     "interviews": "Interviews",

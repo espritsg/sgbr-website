@@ -1,6 +1,6 @@
 ---
 description: URL-Schema der neuen SGBR-Website (/en, /de, /article/…) und Weiterleitungen von allen alten WordPress-URLs
-aktualisiert: 2026-11-22
+aktualisiert: 2026-12-10
 ---
 
 # URLs und Weiterleitungen
@@ -19,6 +19,7 @@ Entschieden 2026-11-22: beide Sprachen mit Präfix, Artikel unter `/article/`.
 | `/{l}/topics`, `/{l}/topics/{slug}` | alle Topics mit Filter nach Unter-Topics, ein Topic |
 | `/{l}/issues`, `/{l}/issues/{slug}` | Ausgaben, eine Ausgabe |
 | `/{l}/events`, `/{l}/events/{slug}` | Speaker Events, ein Event mit Bewerbungsformular |
+| `/{l}/events/calendar.ics` | Kalender-Feed aller Speaker Events zum Abonnieren ([kalender.md](kalender.md)) |
 | `/{l}/people/{slug}` | Person mit allen Interviews und Events |
 | `/{l}/newsletter`, `/{l}/newsletter/{slug}` | Anmeldung und Archiv, eine Ausgabe |
 | `/{l}/newsletter/confirm?token=` | Anmeldung bestätigen (Einstellungen und Abmelden: Seite von Resend) |
