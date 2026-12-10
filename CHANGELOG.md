@@ -4,6 +4,10 @@ Alle wichtigen Änderungen an diesem Projekt. Format nach [Keep a Changelog](htt
 
 ## [Unveröffentlicht]
 
+### Behoben (2026-12-10, Kalender abonnieren)
+
+- Footer-Link «Kalender abonnieren»: Er öffnete den Dialog nicht und hängte bei jedem Klick ein weiteres `#subscribe-calendar` an die Adresse. Jetzt ein normaler Link, der den Dialog öffnet.
+
 ### Geändert (2026-12-10, Kalender abonnieren)
 
 - Der Knopf «Kalender abonnieren» steht rechts neben der Überschrift «Speaker Events» statt darunter (auf dem Handy weiterhin darunter).
